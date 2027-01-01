@@ -20,6 +20,9 @@ RELEASE_LDFLAGS := $(LDFLAGS) -s -w \
 # Target platforms for release
 PLATFORMS := linux/amd64 linux/arm64
 
+# SBOM generator, pinned
+CYCLONEDX := github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0
+
 .PHONY: build test vet install release clean
 
 # Default: development build (debug symbols, version = "dev" if no tags)
@@ -51,9 +54,12 @@ release: clean
 		GOOS=$$OS GOARCH=$$ARCH CGO_ENABLED=0 go build -trimpath \
 			-ldflags "$(RELEASE_LDFLAGS)" \
 			-o dist/$(NAME) ./cmd/anycast-sentinel; \
-		tar -czf dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.tar.gz -C dist $(NAME); \
+		go run $(CYCLONEDX) bin -json -licenses -noserial -version "$(VERSION)" \
+			-output dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.cdx.json dist/$(NAME); \
+		tar -czf dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.tar.gz -C dist $(NAME) -C .. LICENSE; \
 		rm dist/$(NAME); \
 	done
+	cd dist && sha256sum * > checksums.txt && cat checksums.txt
 
 clean:
 	rm -rf build dist
