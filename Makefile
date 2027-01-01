@@ -56,7 +56,7 @@ release: clean
 			-o dist/$(NAME) ./cmd/anycast-sentinel; \
 		go run $(CYCLONEDX) bin -json -licenses -noserial -version "$(VERSION)" \
 			-output dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.cdx.json dist/$(NAME); \
-		tar -czf dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.tar.gz -C dist $(NAME); \
+		tar -czf dist/$(NAME)_$(VERSION)_$${OS}_$${ARCH}.tar.gz -C dist $(NAME) -C .. LICENSE; \
 		rm dist/$(NAME); \
 	done
 	cd dist && sha256sum * > checksums.txt && cat checksums.txt

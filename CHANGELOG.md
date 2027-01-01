@@ -5,6 +5,7 @@
 ### Added
 
 - Release builds produce CycloneDX SBOMs and `checksums.txt`.
+- MIT `LICENSE` file.
 
 ## v1.1.0 - 2026-06-03
 
