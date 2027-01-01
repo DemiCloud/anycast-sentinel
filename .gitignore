@@ -32,3 +32,6 @@ go.work.sum
 
 # Scratch / working notes, not part of the repo proper
 .scratch/
+
+# Local wiki clone (see docs/dev/wiki.md for setup)
+.wiki/

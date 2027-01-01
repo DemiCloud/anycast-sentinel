@@ -30,6 +30,16 @@ Go, CLI, config, install and testing conventions with their reasons.
   `*config.Config` and wires `health.AllHealthy` + the netlink calls; `install` knows
   nothing about health checks or netlink.
 
+### Output and new check types
+
+- Output lines follow the pattern `component [context]: status`, e.g.
+  `check [tcp]: "my-port" → passed (connected)` or
+  `route [eth0/203.0.113.10]: absent → adding`.
+- Config validation errors follow `check "name": problem description`.
+- A new check type touches `config/config.go` (constants), `config/load.go`
+  (validation), `health/health.go` (engine), `config/load_test.go`,
+  `health/health_test.go`, and the wiki's `Health-Checks.md` and `Configuration.md`.
+
 ### Testing
 
 - `internal/config`'s tests are table-driven over raw TOML strings written to a temp

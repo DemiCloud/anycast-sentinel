@@ -6,7 +6,7 @@ approach better fits standards or specs (systemd unit semantics, netlink/RTM, TO
 ## Project
 
 `anycast-sentinel` is a stateless, one-shot health-gated anycast address announcer. Each
-run evaluates health checks (systemd unit state, TCP connect, shell command) and adds or
+run evaluates health checks (systemd unit state, TCP connect, HTTP, shell command) and adds or
 removes an anycast IP on an interface via netlink. All checks must pass (AND); any failure
 withdraws the address immediately.
 
@@ -57,6 +57,17 @@ Never build into the repo root; binaries belong only in `build/` or `dist/` (git
 - Tests: table-driven config tests; mock only the systemd querier, never the shell or TCP; install logic takes instance and explicit paths.
 - Security: extra scrutiny for anything touching `command` checks (`sh -c`), `install` file writes, or netlink error paths (never log-and-continue). `command` is operator config, deliberately unsanitized.
 
+## Privacy in docs and examples
+
+- Never use a real name, username or email in docs, comments, examples or sample output; use invented ones (`alice`, `Jane Doe`).
+- Paths with a username use a placeholder (`/home/${user}/.config/<app>/`).
+- Sample hosts and IPs are documentation-only: `example.com`, `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`.
+
+## Wiki
+
+- In-depth docs live in the GitHub wiki (local clone `.wiki/`, gitignored); `README.md` is a brief overview.
+- Update the wiki page when changing subcommands, flags, config fields, check types, defaults, unit templates, or build/install steps; update `README.md` if its lists go stale.
+
 ## Read when relevant
 
 | Situation | Read |
@@ -65,3 +76,4 @@ Never build into the repo root; binaries belong only in `build/` or `dist/` (git
 | Changing CLI flags, config, install, tests | docs/dev/conventions.md |
 | Exec of commands, install writes, netlink | docs/dev/security.md |
 | Why this is the reference implementation | docs/dev/decisions.md |
+| Setting up or editing the wiki | docs/dev/wiki.md |
